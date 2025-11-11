@@ -1,15 +1,18 @@
+
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 
 export let options = {
-    vus: 10,
-    duration: '30s',
+    vus: 15,         
+    duration: '20s', 
 };
 
 export default function () {
-    let res = http.get('https://reqres.in/api/users?page=2');
+    let res = http.get('https://test.k6.io');
+
     check(res, {
-        'is status 200': (r) => r.status === 200,
+        'status is 200': (r) => r.status === 200,
     });
+
     sleep(1);
 }
